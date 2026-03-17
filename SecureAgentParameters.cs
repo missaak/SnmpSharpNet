@@ -537,8 +537,10 @@ namespace SnmpSharpNet
 				_engineTime.Value = pkt.USM.EngineTime;
 				_engineBoots.Value = pkt.USM.EngineBoots;
 				UpdateTimeStamp();
-				_contextEngineId.Set(pkt.ScopedPdu.ContextEngineId);
-				_contextName.Set(pkt.ScopedPdu.ContextName);
+				if (_contextEngineId.Length == 0)
+					_contextEngineId.Set(pkt.ScopedPdu.ContextEngineId);
+				if (_contextName.Length == 0)
+					_contextName.Set(pkt.ScopedPdu.ContextName);
 			}
 			else
 				throw new SnmpInvalidVersionException("Invalid SNMP version.");
